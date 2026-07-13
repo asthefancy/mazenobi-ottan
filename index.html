@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>まぜのび！おったんちゃん</title>
+<meta name="description" content="納豆をまぜて、のばして、いただきます。何センチ伸びるかは混ぜ方とトッピング次第。非公式ファンメイドの無料ブラウザゲーム。">
+<!-- OGP: og:url と og:image の絶対URLはデプロイ時に確定させる -->
+<meta property="og:title" content="まぜのび！おったんちゃん">
+<meta property="og:description" content="まぜて、のばして、いただきます。納豆を何センチ伸ばせるか挑戦！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asthefancy.github.io/mazenobi-ottan/">
+<meta property="og:image" content="https://asthefancy.github.io/mazenobi-ottan/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫘</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="540" height="960"></canvas>
+
+  <!-- タイトル -->
+  <div class="screen" id="screen-title">
+    <div class="title-block">
+      <h1 class="game-logo"><span>まぜのび！</span><br><span class="logo-big">おったんちゃん</span></h1>
+      <p class="tagline">まぜて、のばして、いただきます。</p>
+    </div>
+    <div class="title-bottom">
+      <div id="title-best" class="best-line"></div>
+      <button id="btn-start" class="btn btn-primary">はじめる</button>
+      <p class="fan-note">非公式ファンメイド作品です ・ <a href="about.html">このゲームについて</a></p>
+    </div>
+  </div>
+
+  <!-- トッピング選択 -->
+  <div class="screen hidden" id="screen-topping">
+    <div class="topping-head">
+      <h2>トッピングをえらぶ</h2>
+      <p id="topping-count">0〜3こまで（いれなくてもOK）</p>
+    </div>
+    <div id="topping-grid"></div>
+    <div class="topping-foot">
+      <button id="btn-mix-start" class="btn btn-primary">まぜる！</button>
+    </div>
+  </div>
+
+  <!-- まぜHUD -->
+  <div class="screen passthrough hidden" id="hud-mix">
+    <div id="mix-counter">0<span class="unit">かい</span></div>
+    <div id="mix-hint">丼の上で ぐるぐる まぜよう</div>
+    <div class="mix-buttons">
+      <button id="btn-tare" class="btn btn-tare hidden">タレ<br>とうにゅう</button>
+      <button id="btn-stop" class="btn btn-stop">ストップ！</button>
+    </div>
+  </div>
+
+  <!-- のばしHUD -->
+  <div class="screen passthrough hidden" id="hud-stretch">
+    <div id="stretch-cm">0<span class="unit">cm</span></div>
+    <div id="stretch-hint">ながおしで そーっと のばす…</div>
+  </div>
+
+  <!-- 結果 -->
+  <div class="screen hidden" id="screen-result">
+    <div class="result-card" id="result-card">
+      <div class="result-head">けっか はっぴょう</div>
+      <div class="result-stretch"><span id="res-cm">0</span><span class="unit">cm</span></div>
+      <div class="result-compare" id="res-compare"></div>
+      <div class="result-rows">
+        <div class="row"><span>美味しさ</span><b id="res-taste">0</b><span class="unit">点</span></div>
+        <div class="row"><span>スコア</span><b id="res-score">0</b></div>
+      </div>
+      <div class="result-title">《<span id="res-title"></span>》</div>
+      <div class="result-recipe" id="res-recipe"></div>
+      <div class="result-best hidden" id="res-newbest">じこベストこうしん！</div>
+      <div class="result-badge hidden" id="res-badge"></div>
+    </div>
+    <div class="result-buttons">
+      <button id="btn-share-x" class="btn btn-share">Xでじまん</button>
+      <button id="btn-share-img" class="btn btn-share2">画像でシェア</button>
+      <button id="btn-retry" class="btn btn-primary">もういっかい</button>
+      <button id="btn-change" class="btn">トッピングをかえる</button>
+    </div>
+  </div>
+
+  <!-- サウンド切替（全画面共通） -->
+  <button id="btn-mute" aria-label="サウンド切替">🔊</button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
